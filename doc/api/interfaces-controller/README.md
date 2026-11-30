@@ -55,7 +55,7 @@
   "code": "0000000",
   "message": "请求成功",
   "timestamp": 1772632838459,
-  "version": "2026.12",
+  "version": "2027.01",
   "requestId": "1772632838459",
   "data": {}
 }
