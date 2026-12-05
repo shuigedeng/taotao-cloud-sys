@@ -12,7 +12,7 @@
 | 依赖 | 版本 |
 |------|------|
 | JDK | 25（预览特性 `--enable-preview`） |
-| Gradle | 9.9.1 |
+| Gradle | 9.9.3 |
 | Spring Boot | 4.2.0 |
 | Spring Cloud | 2025.1.1 |
 | Spring Cloud Alibaba | 2025.1.0.0 |
