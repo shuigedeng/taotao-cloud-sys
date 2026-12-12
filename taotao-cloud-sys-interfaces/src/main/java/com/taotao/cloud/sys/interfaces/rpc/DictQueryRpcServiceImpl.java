@@ -25,6 +25,7 @@ import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
 import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import lombok.RequiredArgsConstructor;
 //import org.apache.dubbo.config.annotation.DubboService;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Service;
 
 /**
@@ -34,8 +35,7 @@ import org.springframework.stereotype.Service;
  * @version 2021.10
  * @since 2021-10-09 20:26:36
  */
-//@DubboService(interfaceClass = DictRpcService.class, validation = "true")
-@Service
+@DubboService(interfaceClass = DictQueryRpcService.class, validation = "true")
 @RequiredArgsConstructor
 public class DictQueryRpcServiceImpl implements DictQueryRpcService {
 
@@ -44,6 +44,6 @@ public class DictQueryRpcServiceImpl implements DictQueryRpcService {
 
         LogUtils.info("DictRpcServiceImpl.findByCode", "code={}", dictQueryRpcRequest);
 
-        return Response.from(DictRpcResponseBuilder.builder().build());
+        return Response.from(DictRpcResponseBuilder.builder().dictCode("123").description("asfd").build());
     }
 }

@@ -30,7 +30,7 @@ decorator:
       logging: slf4j
       query:
         enable-logging: true
-        log-level: debug
+        log-level: INFO
         logger-name: net.ttddyy.dsproxy.listener.logging.SLF4JQueryLoggingListener
       slow-query:
         enable-logging: true
@@ -105,7 +105,7 @@ arthas:
 
 dubbo:
   scan:
-    base-packages: com.taotao.cloud.sys.interfaces.dubbo
+    base-packages: com.taotao.cloud.sys.interfaces.rpc
   application:
     name: ${spring.application.name}     #当前应用名称
     compiler: javassist     #Java字节码编译器，用于动态类的生成，可选：jdk或javassist
@@ -114,7 +114,7 @@ dubbo:
     architecture: china
     organization: taotao-cloud
     metadata-type: remote
-    environment: product
+    #environment: product
     qos-port: 20882     #禁用qos同一台集群可能会有端口冲突现象
     qos-enable: false
     qos-accept-foreign-ip: true
@@ -137,7 +137,7 @@ dubbo:
       nacos.retry: 1
       nacos.retry-wait: 1000
       nacos.check: false
-      register-ip: 172.17.64.1
+      #register-ip: 172.17.64.1
     timeout: 15000
     username: nacos
     password: nacos
@@ -149,7 +149,7 @@ dubbo:
     use-as-config-center: false
     use-as-metadata-center: false
   protocol:
-    host: 172.17.64.1
+    #host: 172.17.64.1
     name: tri
     port: 50052
     ssl-enabled: false
@@ -162,7 +162,7 @@ dubbo:
     threads: 20
     queues: 200
   provider:
-    host: 172.17.64.1
+    #host: 172.17.64.1
     timeout: 3000
     version: ${ttcVersion}
     threads: 500
@@ -182,7 +182,7 @@ dubbo:
     version: ${ttcVersion}
     threads: 100
     retries: 3
-    async: true
+    async: false
     connections: 200
     owner: 981376577
     actives: 10
@@ -205,13 +205,11 @@ dubbo:
   #  group: DUBBO_REGISTRY_GROUP
   #  version: ${ttcVersion}
   metadata-report:
-    check: false
     id: ${spring.application.name}
     address: nacos://${remote-ip}:8848
     username: nacos
     password: nacos
     group: DUBBO_REGISTRY_GROUP
-    timeout: 10000
     parameters:
       namespace: 213336af-bf44-45ce-850d-6ae563173799
       cluster-name: CQ
@@ -219,6 +217,8 @@ dubbo:
       nacos.retry: 1
       nacos.retry-wait: 1000
       nacos.check: false
+    check: false
+    timeout: 10000
   config-center:
     check: false
     id: ${spring.application.name}
@@ -382,7 +382,7 @@ spring:
   grpc:
     server:
       address: 0.0.0.0
-      port: 9091
+      port: 19091
       enabled: true
       servlet:
         enabled: false
@@ -390,13 +390,38 @@ spring:
       enabled: true
       channels:
         local:
-          address: static://localhost:9091
+          address: static://localhost:19091
           enableKeepAlive: true
           idle-timeout: 60s
         #laokou-common-grpc:
         #  address: discovery://laokou-common-grpc
         #  enable-keep-alive: true
         #  idle-timeout: 60s
+  http:
+    clients:
+      connect-timeout: 30s
+      read-timeout: 30s
+    serviceclient:
+      taotao-cloud-sys:
+        base-url: lb://taotao-cloud-sys
+        connectTimeout: 30s
+        readTimeout: 30s
+        defaultHeader:
+          Authorization: "Bearer 123"
+      stackoverflow:
+        base-url: https://api.stackexchange.com/2.3
+        connectTimeout: 30s
+        readTimeout: 30s
+        defaultHeader:
+          Accept: "application/json"
+          Accept-Encoding: "gzip"
+      github:
+        base-url: https://api.github.com
+        connectTimeout: 30s
+        readTimeout: 30s
+        defaultHeader:
+          Authorization: "Bearer 123"
+          X-GitHub-Api-Version: "2022-11-28"
   task:
     execution:
       pool:
@@ -967,14 +992,15 @@ taotao:
     job:
       xxl:
         enabled: true
+        autoRegister: false
         admin:
           addresses: http://${remote-ip}:48080
           username: admin
           password: 123456
         executor:
-          appname: ${spring.application.name}
-          access-token: 123456
-          title: ${spring.application.name}
+          access-token: default_token
+          appname: ttc-sys
+          title: ttc-sys
     sensitive:
       enabled: true
     lock:
@@ -1039,6 +1065,8 @@ taotao:
       datasource:
         dynamic:
           enabled: false
+      elasticsearch:
+        enabled: false
       mybatis:
         enabled: true
         interceptor:
@@ -1103,6 +1131,7 @@ taotao:
       version: ${ttcVersion}
       title: 系统管理模块
       packages-to-scan:
+        - com.taotao.cloud.sys.interfaces.controller.admin
         - com.taotao.cloud.sys.interfaces.controller.buyer
         - com.taotao.cloud.sys.interfaces.controller.internal
         - com.taotao.cloud.sys.interfaces.controller.manager
@@ -1222,23 +1251,40 @@ management:
   info:
     git:
       mode: simple
+      enabled: true
     java:
       enabled: true
     env:
+      enabled: true
+    os:
+      enabled: true
+    build:
+      enabled: true
+    defaults:
+      enabled: true
+    process:
       enabled: true
   endpoints:
     web:
       exposure:
         include: '*'
+        exclude: dynamic-datasource
   endpoint:
+    dynamic-datasource:
+      access: NONE
+    scalar:
+      access: NONE
+    threaddump:
+      access: unrestricted
     metrics:
       access: unrestricted
     prometheus:
       access: unrestricted
     health:
       show-details: ALWAYS
-      access: unrestricted
     shutdown:
+      access: unrestricted
+    beans:
       access: unrestricted
   health:
     mail:
@@ -1246,6 +1292,7 @@ management:
     sentinel:
       enabled: false
   opentelemetry:
+    enabled: true
     logging:
       export:
         otlp:
@@ -1273,10 +1320,12 @@ management:
           version: ${ttcVersion}
   tracing:
     sampling:
-      probability: 1.0
+      probability: 1.0f
     export:
       enabled: true
   observations:
+    annotations:
+      enabled: true
     http:
       client:
         requests:
@@ -1286,6 +1335,14 @@ management:
           name: taotao-server-name
     key-values:
       application: ${spring.application.name}
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  appoptics:
+    metrics:
+      export:
+        batch-size: 500
 
 logging:
   file:
@@ -1437,34 +1494,34 @@ knife4j:
     enable: false
     username: admin
     password: 123456
-  cors: false
-  #documents:
-  #  - group: 1.2.x
-  #    name: 测试自定义标题分组
-  #    locations: classpath:md/*
-  #  - name: 标题2
-  #    locations: classpath:markdown1/*
-  #    group: 用户模块
-  #setting:
-  #  swagger-model-name: 实体类列表
-  #  enableSwaggerModels: true
-  #  enableDocumentManage: true
-  #  enableHost: false
-  #  enableHostText: http://${remote-ip}:18568
-  #  enableRequestCache: true
-  #  enableFilterMultipartApis: false
-  #  enableFilterMultipartApiMethodType: POST
-  #  language: zh-CN
-  #  enableAfterScript: false
-  #  enableHomeCustom: true
-  #  homeCustomLocation: classpath:test/home.md
-  #  enableFooter: false
-  #  enableFooterCustom: true
-  #  footerCustomContent: 八一菜刀研究中心
-  #  enableSearch: true
-  #  enableDebug: true
-  #  enableOpenApi: true
-  #  enableGroup: true
+  cors: true
+#  documents:
+#    - group: 1.2.x
+#      name: 测试自定义标题分组
+#      locations: classpath:md/*
+#    - name: 标题2
+#      locations: classpath:markdown1/*
+#      group: 用户模块
+#  setting:
+#    swagger-model-name: 实体类列表
+#    enableSwaggerModels: true
+#    enableDocumentManage: true
+#    enableHost: false
+#    enableHostText: http://${remote-ip}:18568
+#    enableRequestCache: true
+#    enableFilterMultipartApis: false
+#    enableFilterMultipartApiMethodType: POST
+#    language: zh-CN
+#    enableAfterScript: false
+#    enableHomeCustom: true
+#    homeCustomLocation: classpath:test/home.md
+#    enableFooter: false
+#    enableFooterCustom: true
+#    footerCustomContent: 八一菜刀研究中心
+#    enableSearch: true
+#    enableDebug: true
+#    enableOpenApi: true
+#    enableGroup: true
 
 grpc:
   port: 6565
@@ -1502,3 +1559,7 @@ scalar:
   url: http://127.0.0.1:33331/v3/api-docs/taotao-cloud-sys
   path: /docs
   pageTitle: My API Documentation
+  tagSorter: ALPHA
+  operationSorter: ALPHA
+  schemaPropertyOrder: ALPHA
+  persistAuth: true

@@ -26,6 +26,7 @@ import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
 import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponseBuilder;
 import com.taotao.cloud.sys.api.rpc.query.DictQueryRpcService;
 import lombok.RequiredArgsConstructor;
+import org.apache.dubbo.config.annotation.DubboService;
 import org.springframework.stereotype.Service;
 
 //import org.apache.dubbo.config.annotation.DubboService;
@@ -37,8 +38,7 @@ import org.springframework.stereotype.Service;
  * @version 2021.10
  * @since 2021-10-09 20:26:36
  */
-//@DubboService(interfaceClass = DictRpcService.class, validation = "true")
-@Service
+@DubboService(interfaceClass = DictCommandRpcService.class, validation = "true")
 @RequiredArgsConstructor
 public class DictCommandRpcServiceImpl implements DictCommandRpcService {
 
