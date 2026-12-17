@@ -2,6 +2,9 @@ package com.taotao.cloud.sys.infrastructure.configuration.grpc;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.grpc.client.GrpcChannelFactory;
+import org.springframework.grpc.server.GlobalServerInterceptor;
+import org.springframework.grpc.server.security.AuthenticationProcessInterceptor;
+import org.springframework.grpc.server.security.GrpcSecurity;
 import org.springframework.stereotype.Component;
 
 /**
@@ -17,12 +20,13 @@ public class GrpcConfiguration {
 //	DictGrpcServiceGrpc.DictGrpcServiceBlockingStub stub( GrpcChannelFactory channels) {
 //		return DictGrpcServiceGrpc.newBlockingStub(channels.createChannel("local"));
 //	}
-//	@Bean
-//	@GlobalServerInterceptor
-//	AuthenticationProcessInterceptor jwtSecurityFilterChain( GrpcSecurity grpc) throws Exception {
-//		return grpc
-//			.authorizeRequests(requests ->
-//				requests.allRequests().permitAll())
-//			.build();
-//	}
+
+	@Bean
+	@GlobalServerInterceptor
+	AuthenticationProcessInterceptor jwtSecurityFilterChain( GrpcSecurity grpc) throws Exception {
+		return grpc
+			.authorizeRequests(requests ->
+				requests.allRequests().permitAll())
+			.build();
+	}
 }
