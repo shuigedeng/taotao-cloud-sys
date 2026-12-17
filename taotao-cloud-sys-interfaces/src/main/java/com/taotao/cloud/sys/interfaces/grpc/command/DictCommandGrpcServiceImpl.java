@@ -14,23 +14,19 @@
  * limitations under the License.
  */
 
-package com.taotao.cloud.sys.interfaces.grpc;
+package com.taotao.cloud.sys.interfaces.grpc.command;
 
 import com.taotao.cloud.sys.api.grpc.DictCommandGrpcServiceGrpc;
-import com.taotao.cloud.sys.api.grpc.DictQueryGrpcServiceGrpc;
 import com.taotao.cloud.sys.api.grpc.dto.command.CreateDictGrpcCommand;
-import com.taotao.cloud.sys.api.grpc.dto.query.DictGrpcQuery;
 import com.taotao.cloud.sys.api.grpc.dto.response.DictGrpcResponse;
 import com.taotao.cloud.sys.application.service.command.DictCommandService;
 import com.taotao.cloud.sys.application.service.query.DictQueryService;
 import io.grpc.stub.StreamObserver;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.grpc.server.service.GrpcService;
 
-@Slf4j
-@RequiredArgsConstructor
 @GrpcService
+@RequiredArgsConstructor
 public class DictCommandGrpcServiceImpl extends DictCommandGrpcServiceGrpc.DictCommandGrpcServiceImplBase {
 
 	private final DictQueryService dictQueryService;

@@ -14,8 +14,9 @@
  * limitations under the License.
  */
 
-package com.taotao.cloud.sys.interfaces.grpc;
+package com.taotao.cloud.sys.interfaces.grpc.query;
 
+import com.taotao.boot.common.utils.log.LogUtils;
 import com.taotao.cloud.sys.api.grpc.DictQueryGrpcServiceGrpc;
 import com.taotao.cloud.sys.api.grpc.dto.query.DictGrpcQuery;
 import com.taotao.cloud.sys.api.grpc.dto.response.DictGrpcResponse;
@@ -23,12 +24,10 @@ import com.taotao.cloud.sys.application.service.command.DictCommandService;
 import com.taotao.cloud.sys.application.service.query.DictQueryService;
 import io.grpc.stub.StreamObserver;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.grpc.server.service.GrpcService;
 
-@Slf4j
-@RequiredArgsConstructor
 @GrpcService
+@RequiredArgsConstructor
 public class DictQueryGrpcServiceImpl extends DictQueryGrpcServiceGrpc.DictQueryGrpcServiceImplBase {
 
 	private final DictQueryService dictQueryService;
@@ -36,7 +35,7 @@ public class DictQueryGrpcServiceImpl extends DictQueryGrpcServiceGrpc.DictQuery
 
 	@Override
 	public void queryByCode(DictGrpcQuery request, StreamObserver<DictGrpcResponse> responseObserver) {
-		log.info("findByCode:{}", request.toString());
+		LogUtils.info("findByCode:{}", request.toString());
 		boolean replyTag = false;
 		DictGrpcResponse reply = DictGrpcResponse.newBuilder().setId(1).build();
 		responseObserver.onNext(reply);
