@@ -39,7 +39,7 @@ public interface QuartzJobQueryApi {
 	/**
 	 * 添加
 	 *
-	 * @param quartzJobDTO quartzJobDTO
+	 * @param request request
 	 * @return 是否成功
 	 * @since 2022.03
 	 */

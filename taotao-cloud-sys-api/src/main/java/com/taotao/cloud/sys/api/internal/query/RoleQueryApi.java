@@ -42,7 +42,7 @@ public interface RoleQueryApi {
     /**
      * 根据用户id获取角色列表
      *
-     * @param userId 用户id
+     * @param request 用户id
      * @return 角色列表
      * @since 2020/10/21 15:13
      */

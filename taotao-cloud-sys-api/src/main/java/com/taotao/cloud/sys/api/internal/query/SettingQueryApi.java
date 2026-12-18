@@ -40,7 +40,7 @@ public interface SettingQueryApi {
     /**
      * 通过key获取配置
      *
-     * @param key key
+     * @param request key
      * @return 配置信息
      * @since 2022-03-25 14:10:22
      */
@@ -53,7 +53,7 @@ public interface SettingQueryApi {
     /**
      * 获得商品设置
      *
-     * @param name 名字
+     * @param request 名字
      * @return {@link Result }<{@link GoodsSettingApiResponse }>
      * @since 2022-04-25 16:47:40
      */

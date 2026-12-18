@@ -43,7 +43,7 @@ public interface DeptCommandApi {
     /**
      * 字典列表code查询
      *
-     * @param dictQueryApiRequest 代码
+     * @param request 代码
      * @return {@link DictApiResponse }
      * @since 2022-06-29 21:40:21
      */
@@ -53,7 +53,7 @@ public interface DeptCommandApi {
     /**
      * 字典列表code查询
      *
-     * @param dictQueryApiRequest 代码
+     * @param request 代码
      * @return {@link DictApiResponse }
      * @since 2022-06-29 21:40:21
      */

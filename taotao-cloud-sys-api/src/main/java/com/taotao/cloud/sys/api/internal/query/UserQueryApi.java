@@ -46,7 +46,7 @@ public interface UserQueryApi {
 	/**
 	 * 获取用户信息
 	 *
-	 * @param username 用户名称
+	 * @param request 用户名称
 	 * @return 用户信息
 	 * @since 2020/10/21 15:06
 	 */
@@ -56,8 +56,7 @@ public interface UserQueryApi {
 	/**
 	 * 通过第三方查询用户包括角色权限等
 	 *
-	 * @param providerId     providerId
-	 * @param providerUserId providerUserId
+	 * @param request     providerId
 	 * @return 系统用户信息
 	 * @since 2020/4/29 17:47
 	 */
@@ -67,7 +66,7 @@ public interface UserQueryApi {
 	/**
 	 * 通过用户名查询用户包括角色权限等
 	 *
-	 * @param nicknameOrUserNameOrPhoneOrEmail 用户名
+	 * @param request 用户名
 	 * @return 系统用户信息
 	 * @since 2020/4/29 17:48
 	 */

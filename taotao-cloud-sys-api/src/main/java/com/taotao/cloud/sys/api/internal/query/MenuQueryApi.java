@@ -43,7 +43,7 @@ public interface MenuQueryApi {
     /**
      * 根据角色code列表获取角色列表
      *
-     * @param codes 角色code列表
+     * @param request 角色code列表
      * @return 角色列表
      * @since 2020/10/21 15:24
      */

@@ -35,8 +35,9 @@ public class DictQueryGrpcServiceImpl extends DictQueryGrpcServiceGrpc.DictQuery
 
 	@Override
 	public void queryByCode(DictGrpcQuery request, StreamObserver<DictGrpcResponse> responseObserver) {
+
 		LogUtils.info("findByCode:{}", request.toString());
-		boolean replyTag = false;
+
 		DictGrpcResponse reply = DictGrpcResponse.newBuilder().setId(1).build();
 		responseObserver.onNext(reply);
 		responseObserver.onCompleted();

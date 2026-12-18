@@ -34,7 +34,7 @@ public class DictCommandGrpcServiceImpl extends DictCommandGrpcServiceGrpc.DictC
 
 	@Override
 	public void create(CreateDictGrpcCommand request, StreamObserver<DictGrpcResponse> responseObserver) {
-		DictGrpcResponse result = DictGrpcResponse.newBuilder().build();
+		DictGrpcResponse result = DictGrpcResponse.newBuilder().setId(1L).build();
 		responseObserver.onNext(result);
 		responseObserver.onCompleted();
 	}

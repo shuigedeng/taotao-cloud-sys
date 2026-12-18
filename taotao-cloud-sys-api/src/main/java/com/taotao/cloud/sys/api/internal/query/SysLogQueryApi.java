@@ -30,6 +30,7 @@ public interface SysLogQueryApi {
 
     // Response save(@RequestBody SysLog sysLog, @RequestHeader(AuthorizationConstants.FROM) String
     // from);
+
     @PostExchange("/internal/sys/log/save")
 	Response<LogsApiResponse> query(@RequestBody Request<SysLoginApiQuery> request);
 }

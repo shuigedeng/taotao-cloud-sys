@@ -34,6 +34,7 @@ import com.taotao.cloud.sys.api.internal.dto.response.DictApiResponse;
 import com.taotao.cloud.sys.api.internal.query.DictQueryApi;
 import com.taotao.cloud.sys.application.assembler.DictAppAssembler;
 import com.taotao.cloud.sys.application.dto.dict.result.DictQueryResult;
+import com.taotao.cloud.sys.application.dto.dict.result.DictQueryResultBuilder;
 import com.taotao.cloud.sys.application.service.command.DictCommandService;
 //import com.yomahub.tlog.core.annotation.TLogAspect;
 import com.taotao.cloud.sys.application.service.query.DictQueryService;
@@ -55,13 +56,11 @@ import static com.taotao.boot.common.support.info.ApiVersionEnum.V2022_08;
 @RestController
 @RequestMapping
 @Tag(name = "内部端-字典API", description = "内部端-字典API")
-public class DictQueryApiController extends InternalController implements  DictQueryApi {
+public class DictQueryApiController extends InternalController implements DictQueryApi {
 
 	private final DictCommandService dictCommandService;
 	private final DictQueryService dictQueryService;
 	private final DictAppAssembler dictAppAssembler;
-
-
 
 	@ApiInfo(
 		create = @Create(version = V2022_07, date = "2022-07-01 17:11:55"),
@@ -76,12 +75,16 @@ public class DictQueryApiController extends InternalController implements  DictQ
 				date = "2022-07-01 17:11:55")
 		})
 	@Operation(summary = "根据code查询", description = "根据code查询")
-	@Override
 	@RequestLogger
 	@NotAuth
+	@Override
 	public Response<DictApiResponse> query(@Valid @RequestBody Request<DictApiQuery> request ) {
 		DictApiQuery order = request.getOrder();
-		DictQueryResult result = dictQueryService.queryByCode(order.code());
+
+		LogUtils.info("------query------:{}", order);
+
+//		DictQueryResult result = dictQueryService.queryByCode(order.code());
+		DictQueryResult result = DictQueryResultBuilder.builder().dictCode("abc").build();
 		return Response.from(dictAppAssembler.toResponse(result));
 	}
 

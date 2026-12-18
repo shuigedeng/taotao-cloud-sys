@@ -44,7 +44,7 @@ public interface LogisticsQueryApi {
     /**
      * 通过id
      *
-     * @param logisticsId 物流id
+     * @param request 物流id
      * @return {@link Result }<{@link LogisticsApiResponse }>
      * @since 2022-04-25 16:47:29
      */
@@ -54,8 +54,7 @@ public interface LogisticsQueryApi {
     /**
      * 得到物流
      *
-     * @param logisticsId 物流id
-     * @param logisticsNo 物流编码
+     * @param request 物流id
      * @return {@link Result }<{@link TracesApiResponse }>
      * @since 2022-04-25 16:47:32
      */

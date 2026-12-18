@@ -23,6 +23,7 @@ import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponseBuilder;
 import com.taotao.cloud.sys.api.rpc.query.DictQueryRpcService;
 import com.taotao.cloud.sys.api.rpc.dto.query.DictRpcQuery;
 import com.taotao.cloud.sys.api.rpc.dto.response.DictRpcResponse;
+import com.taotao.cloud.sys.application.service.query.DictQueryService;
 import lombok.RequiredArgsConstructor;
 //import org.apache.dubbo.config.annotation.DubboService;
 import org.apache.dubbo.config.annotation.DubboService;
@@ -38,11 +39,17 @@ import org.apache.dubbo.config.annotation.DubboService;
 @DubboService(interfaceClass = DictQueryRpcService.class, validation = "true")
 public class DictQueryRpcServiceImpl implements DictQueryRpcService {
 
-    @Override
-    public Response<DictRpcResponse> query( Request<DictRpcQuery> dictQueryRpcRequest) {
+	private final DictQueryService dictQueryService;
 
-        LogUtils.info("DictRpcServiceImpl.findByCode", "code={}", dictQueryRpcRequest);
+	@Override
+	public Response<DictRpcResponse> query(Request<DictRpcQuery> dictQueryRpcRequest) {
 
-        return Response.from(DictRpcResponseBuilder.builder().dictCode("123").description("asfd").build());
-    }
+		LogUtils.info("DictRpcServiceImpl.findByCode", "code={}", dictQueryRpcRequest);
+
+		DictRpcQuery order = dictQueryRpcRequest.getOrder();
+
+		DictRpcResponse response = dictQueryService.query(order);
+
+		return Response.from(response);
+	}
 }
